@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pending Approvals | IT Helpdesk</title>
+    <link rel="stylesheet" href="../css/common.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+        }
+
+        .approval-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .approval-sidebar {
+            width: 245px;
+            background: #172554;
+            padding: 25px 18px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .approval-sidebar h2 {
+            font-size: 21px;
+            margin-bottom: 35px;
+        }
+
+        .approval-sidebar a {
+            display: block;
+            color: #dbeafe;
+            text-decoration: none;
+            padding: 13px;
+            margin: 7px 0;
+            border-radius: 7px;
+        }
+
+        .approval-sidebar a:hover,
+        .approval-sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .approval-main {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .approval-header {
+            margin-bottom: 28px;
+        }
+
+        .approval-header h1 {
+            color: #172554;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .approval-header p {
+            color: #64748b;
+        }
+
+        .approval-summary {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .summary-card p {
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .summary-card h2 {
+            color: #172554;
+            font-size: 28px;
+        }
+
+        .approval-content {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .approval-content h2 {
+            color: #172554;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .approval-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            background: #f1f5f9;
+            color: #475569;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .tab-button.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .approval-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .approval-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .approval-table th,
+        .approval-table td {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .approval-table th {
+            background: #f8fafc;
+            color: #172554;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .approve-btn,
+        .reject-btn {
+            padding: 8px 13px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            margin: 2px;
+        }
+
+        .approve-btn {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .reject-btn {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            color: #64748b;
+        }
+
+        .empty-state p {
+            margin-bottom: 8px;
+        }
+
+        .backend-note {
+            margin-top: 18px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+            .approval-layout {
+                flex-direction: column;
+            }
+
+            .approval-sidebar {
+                width: 100%;
+            }
+
+            .approval-main {
+                padding: 18px;
+            }
+
+            .approval-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="approval-layout">
+
+    <aside class="approval-sidebar">
+        <h2>HelpDesk Admin</h2>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="pending-approvals.html" class="active">Pending Approvals</a>
+        <a href="employees.html">Employees</a>
+        <a href="support-staff.html">Support Staff</a>
+        <a href="all-tickets.html">All Tickets</a>
+        <a href="assign-ticket.html">Assign Tickets</a>
+        <a href="reports.html">Reports</a>
+        <a href="profile.html">My Profile</a>
+
+        <a href="../index.html" style="color:#fecaca;">Logout</a>
+    </aside>
+
+    <main class="approval-main">
+
+        <header class="approval-header">
+            <h1>Pending Approvals</h1>
+            <p>Review and manage new Employee and Support Staff registrations.</p>
+        </header>
+
+        <section class="approval-summary">
+
+            <div class="summary-card">
+                <p>Pending Employee Registrations</p>
+                <h2 id="employeeCount">--</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Pending Support Registrations</p>
+                <h2 id="supportCount">--</h2>
+            </div>
+
+        </section>
+
+        <section class="approval-content">
+
+            <h2>Registration Requests</h2>
+
+            <div class="approval-tabs">
+                <button class="tab-button active"
+                        onclick="showTab('employee', this)">
+                    Employees
+                </button>
+
+                <button class="tab-button"
+                        onclick="showTab('support', this)">
+                    Support Staff
+                </button>
+            </div>
+
+            <div id="employeeTab">
+
+                <div class="approval-table-wrapper">
+                    <table class="approval-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Department</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="employeeRequests">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    No pending employee registrations.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <div id="supportTab" style="display:none;">
+
+                <div class="approval-table-wrapper">
+                    <table class="approval-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Department</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="supportRequests">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    No pending support staff registrations.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <p class="backend-note">
+                Registration requests will appear here after backend integration.
+                Approval and rejection actions will then update the account status.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    function showTab(tabName, button) {
+
+        document.getElementById("employeeTab").style.display =
+            tabName === "employee" ? "block" : "none";
+
+        document.getElementById("supportTab").style.display =
+            tabName === "support" ? "block" : "none";
+
+        document.querySelectorAll(".tab-button").forEach(function(tab) {
+            tab.classList.remove("active");
+        });
+
+        button.classList.add("active");
+    }
+</script>
+
+</body>
+</html>

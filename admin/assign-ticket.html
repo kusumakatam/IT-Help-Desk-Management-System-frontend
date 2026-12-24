@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign Tickets | IT Helpdesk</title>
+    <link rel="stylesheet" href="../css/common.css">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #172554;
+            color: white;
+            padding: 25px 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            font-size: 21px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #dbeafe;
+            text-decoration: none;
+            padding: 13px;
+            margin: 7px 0;
+            border-radius: 7px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            color: #172554;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p { color: #64748b; }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .summary-card p {
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .summary-card h2 {
+            color: #172554;
+            font-size: 27px;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .section h2 {
+            color: #172554;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .table-wrapper { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #172554;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        .assign-btn {
+            padding: 9px 14px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        .assign-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15,23,42,0.55);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 440px;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .modal-content h2 {
+            color: #172554;
+            margin-bottom: 20px;
+        }
+
+        .form-group { margin-bottom: 17px; }
+
+        .form-group label {
+            display: block;
+            color: #334155;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: white;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .confirm-btn, .cancel-btn {
+            padding: 11px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .confirm-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 15px;
+        }
+
+        @media(max-width: 700px) {
+            .layout { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .main { padding: 18px; }
+            .summary { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>HelpDesk Admin</h2>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="pending-approvals.html">Pending Approvals</a>
+        <a href="employees.html">Employees</a>
+        <a href="support-staff.html">Support Staff</a>
+        <a href="all-tickets.html">All Tickets</a>
+        <a href="assign-ticket.html" class="active">Assign Tickets</a>
+        <a href="reports.html">Reports</a>
+        <a href="profile.html">My Profile</a>
+        <a href="../index.html" style="color:#fecaca;">Logout</a>
+    </aside>
+
+    <main class="main">
+
+        <header class="page-header">
+            <h1>Assign Tickets</h1>
+            <p>Assign employee tickets to approved support staff members.</p>
+        </header>
+
+        <section class="summary">
+
+            <div class="summary-card">
+                <p>Unassigned Tickets</p>
+                <h2>--</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Assigned Tickets</p>
+                <h2>--</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Available Support Staff</p>
+                <h2>--</h2>
+            </div>
+
+        </section>
+
+        <section class="section">
+
+            <h2>Unassigned Tickets</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Subject</th>
+                            <th>Employee</th>
+                            <th>Priority</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="unassignedTable">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                No unassigned tickets available.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="section">
+
+            <h2>Assigned Tickets</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Subject</th>
+                            <th>Assigned Support Staff</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="assignedTable">
+                        <tr>
+                            <td colspan="4" class="empty-state">
+                                No assigned tickets available.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="note">
+                Only approved and active Support Staff members can receive ticket assignments.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div class="modal" id="assignModal">
+
+    <div class="modal-content">
+
+        <h2>Assign Support Staff</h2>
+
+        <form id="assignForm">
+
+            <div class="form-group">
+                <label>Ticket ID</label>
+                <input type="text" id="selectedTicket" readonly
+                       style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;">
+            </div>
+
+            <div class="form-group">
+                <label for="supportStaff">Select Support Staff</label>
+
+                <select id="supportStaff" required>
+                    <option value="">Select Support Staff</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit" class="confirm-btn">
+                    Confirm Assignment
+                </button>
+
+                <button type="button" class="cancel-btn" onclick="closeModal()">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    const assignModal = document.getElementById("assignModal");
+    const assignForm = document.getElementById("assignForm");
+
+    function openAssignModal(ticketId) {
+        document.getElementById("selectedTicket").value = ticketId;
+        assignModal.style.display = "flex";
+    }
+
+    function closeModal() {
+        assignModal.style.display = "none";
+    }
+
+    assignForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const ticketId = document.getElementById("selectedTicket").value;
+        const staffId = document.getElementById("supportStaff").value;
+
+        if (!staffId) {
+            alert("Please select a Support Staff member.");
+            return;
+        }
+
+        alert("Frontend demo only. Backend integration is required to save this assignment.");
+
+        closeModal();
+        assignForm.reset();
+    });
+
+    assignModal.addEventListener("click", function(event) {
+        if (event.target === this) {
+            closeModal();
+        }
+    });
+</script>
+
+</body>
+</html>

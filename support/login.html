@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Staff Login | IT Helpdesk</title>
+
+    <link rel="stylesheet" href="../css/common.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 7%;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #183b70;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #183b70;
+            font-weight: bold;
+        }
+
+        .login-container {
+            width: 90%;
+            max-width: 420px;
+            margin: 65px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .login-container h2 {
+            text-align: center;
+            color: #183b70;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .password-box {
+            display: flex;
+            gap: 8px;
+        }
+
+        .password-box input {
+            flex: 1;
+        }
+
+        .show-btn {
+            padding: 0 12px;
+            border: none;
+            background: #e8eef8;
+            color: #183b70;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .forgot {
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .forgot a {
+            color: #2459a6;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 13px;
+            background: #183b70;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #2459a6;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 22px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #2459a6;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 25px;
+                margin-top: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">IT HelpDesk</div>
+        <a href="../index.html" class="back-link">Back to Home</a>
+    </header>
+
+    <main class="login-container">
+
+        <h2>Support Staff Login</h2>
+        <p class="subtitle">Login to manage your assigned tickets</p>
+
+        <form id="supportLoginForm">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your registered email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <div class="password-box">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-btn"
+                        onclick="togglePassword()"
+                    >
+                        Show
+                    </button>
+                </div>
+
+                <div class="forgot">
+                    <a href="#" onclick="forgotPassword(event)">
+                        Forgot Password?
+                    </a>
+                </div>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a href="register.html">Register here</a>
+        </div>
+
+    </main>
+
+    <script>
+        function togglePassword() {
+            const password = document.getElementById("password");
+            const button = document.querySelector(".show-btn");
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "Hide";
+            } else {
+                password.type = "password";
+                button.textContent = "Show";
+            }
+        }
+
+        function forgotPassword(event) {
+            event.preventDefault();
+
+            alert("Please contact the system administrator to reset your password.");
+        }
+
+        document.getElementById("supportLoginForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            if (!email || !password) {
+                alert("Please enter your email and password.");
+                return;
+            }
+
+            alert("Frontend validation successful. Backend will verify your login and account approval status.");
+        });
+    </script>
+
+</body>
+</html>

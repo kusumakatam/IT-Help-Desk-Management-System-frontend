@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Details | IT Helpdesk</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            color: #333;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #183b70;
+            color: white;
+            padding: 25px 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin: 0 0 35px;
+            font-size: 22px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            color: #e5ecf8;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2d5794;
+            color: white;
+        }
+
+        .sidebar .logout {
+            margin-top: 35px;
+            background: #a83232;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            color: #183b70;
+            font-size: 26px;
+        }
+
+        .page-header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            padding: 10px 16px;
+            background: white;
+            color: #183b70;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .details-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .details-card h2 {
+            color: #183b70;
+            font-size: 19px;
+            margin: 0 0 22px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .detail-item label {
+            display: block;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .detail-item p {
+            margin: 0;
+            font-size: 15px;
+            font-weight: bold;
+            color: #333;
+            overflow-wrap: anywhere;
+        }
+
+        .description {
+            line-height: 1.7;
+            color: #555;
+            font-weight: normal !important;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #fff0d6;
+            color: #9b6500;
+            font-size: 12px;
+        }
+
+        .priority-high {
+            color: #d93025 !important;
+        }
+
+        .attachment {
+            color: #2459a6;
+            text-decoration: none;
+        }
+
+        .comments {
+            border-left: 3px solid #2459a6;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            background: #f7f9fc;
+            border-radius: 4px;
+        }
+
+        .comments h4 {
+            margin: 0 0 8px;
+            color: #183b70;
+            font-size: 14px;
+        }
+
+        .comments p {
+            margin: 0;
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .update-btn {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #183b70;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .update-btn:hover {
+            background: #2459a6;
+        }
+
+        .empty-message {
+            color: #888;
+            font-size: 14px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 210px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 18px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin: 3px;
+            }
+
+            .sidebar .logout {
+                margin-top: 3px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <h2>IT HelpDesk</h2>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="assigned-tickets.html" class="active">Assigned Tickets</a>
+        <a href="profile.html">My Profile</a>
+        <a href="../index.html" class="logout">Logout</a>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div>
+                <h1>Ticket Details</h1>
+                <p>View the issue details and employee information.</p>
+            </div>
+
+            <a href="assigned-tickets.html" class="back-btn">
+                Back to Tickets
+            </a>
+        </div>
+
+        <section class="details-card">
+
+            <h2>Ticket Information</h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Ticket ID</label>
+                    <p id="ticketId">--</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Ticket Status</label>
+                    <p><span class="status" id="ticketStatus">--</span></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Issue Subject</label>
+                    <p id="ticketSubject">--</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Category</label>
+                    <p id="ticketCategory">--</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Priority</label>
+                    <p id="ticketPriority">--</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Created Date</label>
+                    <p id="createdDate">--</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Assigned Date</label>
+                    <p id="assignedDate">--</p>
+                </div>
+
+            </div>
+
+            <div style="margin-top:25px;">
+                <div class="detail-item">
+                    <label>Issue Description</label>
+                    <p class="description" id="ticketDescription">
+                        No description available.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="details-card">
+
+            <h2>Employee Information</h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Employee Name</label>
+                    <p id="employeeName">--</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Employee ID</label>
+                    <p id="employeeId">--</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Email Address</label>
+                    <p id="employeeEmail">--</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Department</label>
+                    <p id="employeeDepartment">--</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="details-card">
+
+            <h2>Attachment</h2>
+
+            <p class="empty-message" id="attachmentMessage">
+                No attachment uploaded for this ticket.
+            </p>
+
+        </section>
+
+        <section class="details-card">
+
+            <h2>Ticket Comments and Updates</h2>
+
+            <div id="ticketComments">
+                <p class="empty-message">
+                    No comments or updates available yet.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="details-card">
+
+            <h2>Update Ticket</h2>
+
+            <p style="color:#666; line-height:1.6; font-size:14px;">
+                Update the ticket status, add work comments and provide
+                resolution details after working on the issue.
+            </p>
+
+            <a href="update-ticket.html" class="update-btn">
+                Update Ticket
+            </a>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

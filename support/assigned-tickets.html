@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assigned Tickets | IT Helpdesk</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            color: #333;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #183b70;
+            color: white;
+            padding: 25px 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin: 0 0 35px;
+            font-size: 22px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            color: #e5ecf8;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2d5794;
+            color: white;
+        }
+
+        .sidebar .logout {
+            margin-top: 35px;
+            background: #a83232;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            color: #183b70;
+            font-size: 26px;
+        }
+
+        .page-header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 9px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .summary-card h3 {
+            margin: 0 0 12px;
+            color: #666;
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        .summary-card p {
+            margin: 0;
+            color: #183b70;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .ticket-section {
+            background: white;
+            padding: 23px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .ticket-section h2 {
+            color: #183b70;
+            margin: 0 0 20px;
+            font-size: 19px;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .filters input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filters select {
+            min-width: 150px;
+            background: white;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f3f6fb;
+            color: #444;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .assigned {
+            background: #fff0d6;
+            color: #9b6500;
+        }
+
+        .progress {
+            background: #e3efff;
+            color: #2459a6;
+        }
+
+        .resolved {
+            background: #e0f5e9;
+            color: #187442;
+        }
+
+        .priority {
+            font-weight: bold;
+        }
+
+        .high {
+            color: #d93025;
+        }
+
+        .medium {
+            color: #c17b00;
+        }
+
+        .low {
+            color: #18864b;
+        }
+
+        .view-btn {
+            padding: 7px 13px;
+            background: #183b70;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .view-btn:hover {
+            background: #2459a6;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 10px;
+            color: #888;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 210px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 18px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin: 3px;
+            }
+
+            .sidebar .logout {
+                margin-top: 3px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <h2>IT HelpDesk</h2>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="assigned-tickets.html" class="active">Assigned Tickets</a>
+        <a href="profile.html">My Profile</a>
+        <a href="../index.html" class="logout">Logout</a>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <h1>Assigned Tickets</h1>
+            <p>View and manage the tickets assigned to you by Admin.</p>
+        </div>
+
+        <section class="summary">
+
+            <div class="summary-card">
+                <h3>Total Assigned Tickets</h3>
+                <p>--</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>In Progress</h3>
+                <p>--</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Resolved</h3>
+                <p>--</p>
+            </div>
+
+        </section>
+
+        <section class="ticket-section">
+
+            <h2>My Ticket List</h2>
+
+            <div class="filters">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by Ticket ID, Subject or Employee"
+                >
+
+                <select id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="assigned">Assigned</option>
+                    <option value="in progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+
+                <select id="priorityFilter">
+                    <option value="">All Priority</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Subject</th>
+                            <th>Employee</th>
+                            <th>Priority</th>
+                            <th>Assigned Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ticketTable">
+
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                No tickets have been assigned to you yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+    const priorityFilter = document.getElementById("priorityFilter");
+
+    function filterTickets() {
+        const searchValue = searchInput.value.toLowerCase().trim();
+        const statusValue = statusFilter.value.toLowerCase();
+        const priorityValue = priorityFilter.value.toLowerCase();
+
+        const rows = document.querySelectorAll("#ticketTable tr");
+
+        rows.forEach(row => {
+            if (row.querySelector(".empty-state")) {
+                return;
+            }
+
+            const rowText = row.innerText.toLowerCase();
+
+            const status = row.dataset.status || "";
+            const priority = row.dataset.priority || "";
+
+            const matchesSearch = rowText.includes(searchValue);
+            const matchesStatus = !statusValue || status === statusValue;
+            const matchesPriority = !priorityValue || priority === priorityValue;
+
+            row.style.display =
+                matchesSearch && matchesStatus && matchesPriority
+                    ? ""
+                    : "none";
+        });
+    }
+
+    searchInput.addEventListener("input", filterTickets);
+    statusFilter.addEventListener("change", filterTickets);
+    priorityFilter.addEventListener("change", filterTickets);
+</script>
+
+</body>
+</html>

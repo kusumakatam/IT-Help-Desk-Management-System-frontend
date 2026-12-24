@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employees | IT Helpdesk</title>
+    <link rel="stylesheet" href="../css/common.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+        }
+
+        .employee-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #172554;
+            color: white;
+            padding: 25px 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            font-size: 21px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #dbeafe;
+            text-decoration: none;
+            padding: 13px;
+            margin: 7px 0;
+            border-radius: 7px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            color: #172554;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #64748b;
+        }
+
+        .employee-summary {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            width: 250px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .summary-card p {
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .summary-card h2 {
+            color: #172554;
+            font-size: 28px;
+        }
+
+        .employee-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .employee-section h2 {
+            color: #172554;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 350px;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            outline: none;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .search-box:focus {
+            border-color: #2563eb;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .employee-table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        .employee-table th,
+        .employee-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        .employee-table th {
+            background: #f8fafc;
+            color: #172554;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .accepted {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px;
+            color: #64748b !important;
+        }
+
+        .backend-note {
+            margin-top: 18px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        @media(max-width: 700px) {
+            .employee-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main-content {
+                padding: 18px;
+            }
+
+            .employee-summary {
+                flex-direction: column;
+            }
+
+            .summary-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="employee-layout">
+
+    <aside class="sidebar">
+        <h2>HelpDesk Admin</h2>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="pending-approvals.html">Pending Approvals</a>
+        <a href="employees.html" class="active">Employees</a>
+        <a href="support-staff.html">Support Staff</a>
+        <a href="all-tickets.html">All Tickets</a>
+        <a href="assign-ticket.html">Assign Tickets</a>
+        <a href="reports.html">Reports</a>
+        <a href="profile.html">My Profile</a>
+
+        <a href="../index.html" style="color:#fecaca;">Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <h1>Employees</h1>
+            <p>View and manage registered employee accounts.</p>
+        </header>
+
+        <section class="employee-summary">
+
+            <div class="summary-card">
+                <p>Total Employees</p>
+                <h2>--</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Accepted Accounts</p>
+                <h2>--</h2>
+            </div>
+
+        </section>
+
+        <section class="employee-section">
+
+            <h2>Employee Directory</h2>
+
+            <input
+                type="text"
+                id="employeeSearch"
+                class="search-box"
+                placeholder="Search by name, email or department..."
+            >
+
+            <div class="table-wrapper">
+
+                <table class="employee-table">
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Account Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="employeeTableBody">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                No employee records available yet.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="backend-note">
+                Employee records will be loaded from the database after backend integration.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    const searchInput = document.getElementById("employeeSearch");
+
+    searchInput.addEventListener("input", function() {
+        const searchValue = this.value.toLowerCase();
+        const rows = document.querySelectorAll(
+            "#employeeTableBody tr"
+        );
+
+        rows.forEach(function(row) {
+            const rowText = row.textContent.toLowerCase();
+
+            if (row.querySelector(".empty-state")) {
+                return;
+            }
+
+            row.style.display = rowText.includes(searchValue)
+                ? ""
+                : "none";
+        });
+    });
+</script>
+
+</body>
+</html>

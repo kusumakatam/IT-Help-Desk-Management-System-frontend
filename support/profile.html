@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | IT Helpdesk</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            color: #333;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #183b70;
+            color: white;
+            padding: 25px 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin: 0 0 35px;
+            font-size: 22px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            color: #e5ecf8;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2d5794;
+            color: white;
+        }
+
+        .sidebar .logout {
+            margin-top: 35px;
+            background: #a83232;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            color: #183b70;
+            font-size: 26px;
+        }
+
+        .page-header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .profile-card h2 {
+            color: #183b70;
+            font-size: 19px;
+            margin: 0 0 22px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .detail-item label {
+            display: block;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .detail-item p {
+            margin: 0;
+            color: #333;
+            font-size: 15px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .account-status {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #e0f5e9;
+            color: #187442;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .save-btn {
+            padding: 12px 22px;
+            background: #183b70;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #2459a6;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 210px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 18px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin: 3px;
+            }
+
+            .sidebar .logout {
+                margin-top: 3px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .details-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <h2>IT HelpDesk</h2>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="assigned-tickets.html">Assigned Tickets</a>
+        <a href="profile.html" class="active">My Profile</a>
+        <a href="../index.html" class="logout">Logout</a>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <h1>My Profile</h1>
+            <p>View and manage your Support Staff account information.</p>
+        </div>
+
+        <section class="profile-card">
+
+            <h2>Account Information</h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Staff ID</label>
+                    <p id="staffId">--</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Full Name</label>
+                    <p id="fullName">--</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Email Address</label>
+                    <p id="email">--</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Contact Number</label>
+                    <p id="contact">--</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Department</label>
+                    <p id="department">--</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Role</label>
+                    <p>Support Staff</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Account Status</label>
+                    <p>
+                        <span class="account-status" id="accountStatus">
+                            --
+                        </span>
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="profile-card">
+
+            <h2>Edit Profile</h2>
+
+            <form id="editProfileForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="editName">Full Name</label>
+                        <input
+                            type="text"
+                            id="editName"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editEmail">Email Address</label>
+                        <input
+                            type="email"
+                            id="editEmail"
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editContact">Contact Number</label>
+                        <input
+                            type="tel"
+                            id="editContact"
+                            placeholder="Enter contact number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editDepartment">Department</label>
+                        <select id="editDepartment" required>
+                            <option value="">Select Department</option>
+                            <option value="IT Support">IT Support</option>
+                            <option value="Network">Network</option>
+                            <option value="Hardware">Hardware</option>
+                            <option value="Software">Software</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="save-btn">
+                    Save Changes
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="profile-card">
+
+            <h2>Change Password</h2>
+
+            <form id="changePasswordForm">
+
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input
+                        type="password"
+                        id="currentPassword"
+                        placeholder="Enter current password"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input
+                        type="password"
+                        id="newPassword"
+                        placeholder="Enter new password"
+                        minlength="6"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm new password"
+                        minlength="6"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="save-btn">
+                    Update Password
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    document.getElementById("editProfileForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        alert("Profile form validation successful. Backend integration is required to save changes.");
+    });
+
+    document.getElementById("changePasswordForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const currentPassword =
+            document.getElementById("currentPassword").value;
+
+        const newPassword =
+            document.getElementById("newPassword").value;
+
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        if (newPassword !== confirmPassword) {
+            alert("New Password and Confirm Password do not match.");
+            return;
+        }
+
+        if (currentPassword === newPassword) {
+            alert("New password must be different from the current password.");
+            return;
+        }
+
+        alert("Password form validation successful. Backend integration is required to update your password.");
+    });
+</script>
+
+</body>
+</html>

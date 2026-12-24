@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Ticket | IT Helpdesk</title>
+    <link rel="stylesheet" href="../css/common.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            color: #263247;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #17243a;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 13px 15px;
+            border-radius: 7px;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #304565;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 {
+            margin: 0 0 7px;
+            font-size: 26px;
+        }
+
+        .topbar p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .back-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .form-card {
+            max-width: 850px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .form-card h2 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .form-description {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5dce6;
+            border-radius: 7px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .form-group textarea {
+            min-height: 130px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        .file-note {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .submit-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .cancel-btn {
+            background: #e9eef5;
+            color: #334155;
+            padding: 12px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        @media(max-width: 700px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 18px;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">IT Helpdesk</div>
+
+        <a href="dashboard.html">Dashboard</a>
+        <a href="create-ticket.html" class="active">Create Ticket</a>
+        <a href="my-tickets.html">My Tickets</a>
+        <a href="profile.html">My Profile</a>
+        <a href="../index.html">Logout</a>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Create New Ticket</h1>
+                <p>Report your IT issue to the support team.</p>
+            </div>
+
+            <a href="dashboard.html" class="back-link">
+                Back to Dashboard
+            </a>
+        </div>
+
+        <section class="form-card">
+
+            <h2>Ticket Information</h2>
+
+            <p class="form-description">
+                Provide accurate details about your issue so the
+                support team can understand and resolve it.
+            </p>
+
+            <form id="ticketForm">
+
+                <div class="form-group">
+                    <label for="subject">
+                        Issue Subject <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="subject"
+                        placeholder="Example: Unable to access company email"
+                        maxlength="150"
+                        required>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="category">
+                            Issue Category <span class="required">*</span>
+                        </label>
+
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Hardware">Hardware</option>
+                            <option value="Software">Software</option>
+                            <option value="Network">Network</option>
+                            <option value="Email">Email</option>
+                            <option value="Login / Access">Login / Access</option>
+                            <option value="Printer">Printer</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priority">
+                            Priority <span class="required">*</span>
+                        </label>
+
+                        <select id="priority" required>
+                            <option value="">Select Priority</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="description">
+                        Issue Description <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                        id="description"
+                        placeholder="Explain your issue, when it started, and any error messages you received..."
+                        maxlength="2000"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="attachment">
+                        Attach Screenshot (Optional)
+                    </label>
+
+                    <input
+                        type="file"
+                        id="attachment"
+                        accept="image/*,.pdf">
+
+                    <p class="file-note">
+                        You can attach an image or PDF showing the issue.
+                    </p>
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="submit-btn">
+                        Submit Ticket
+                    </button>
+
+                    <a href="dashboard.html" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    document.getElementById("ticketForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const subject = document.getElementById("subject").value.trim();
+            const description = document.getElementById("description").value.trim();
+
+            if (subject.length < 3) {
+                alert("Please enter a valid issue subject.");
+                return;
+            }
+
+            if (description.length < 10) {
+                alert("Please provide at least 10 characters in the issue description.");
+                return;
+            }
+
+            const attachment = document.getElementById("attachment").files[0];
+
+            if (attachment && attachment.size > 5 * 1024 * 1024) {
+                alert("Attachment size should not exceed 5 MB.");
+                return;
+            }
+
+            alert(
+                "Ticket form validated successfully.\n\n" +
+                "Backend integration is required to create and save your ticket."
+            );
+        });
+</script>
+
+</body>
+</html>
